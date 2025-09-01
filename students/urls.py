@@ -1,10 +1,15 @@
 from django.urls import path
-from .views import StudentListView, StudentDetailView, add_student, add_course, enroll_student
+from .views import (
+    StudentListView, StudentDetailView,
+    StudentCreateView, StudentUpdateView, StudentDeleteView,
+    home
+)
 
 urlpatterns = [
-    path("", StudentListView.as_view(), name="student_list"),
-    path("student/<int:pk>/", StudentDetailView.as_view(), name="student_detail"),
-    path("add-student/", add_student, name="add_student"),
-    path("add-course/", add_course, name="add_course"),
-    path("enroll/<int:student_id>/", enroll_student, name="enroll_student"),
+    path('', home, name='home'),  # FBV home
+    path('students/', StudentListView.as_view(), name='student-list'),
+    path('students/<int:pk>/', StudentDetailView.as_view(), name='student-detail'),
+    path('students/new/', StudentCreateView.as_view(), name='student-create'),
+    path('students/<int:pk>/edit/', StudentUpdateView.as_view(), name='student-update'),
+    path('students/<int:pk>/delete/', StudentDeleteView.as_view(), name='student-delete'),
 ]
