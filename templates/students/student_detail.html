@@ -1,0 +1,17 @@
+{% extends "students/base.html" %}
+{% block content %}
+<h2>{{ student.name }}</h2>
+<p>Email: {{ student.email }}</p>
+<p>Age: {{ student.age }}</p>
+
+<h3>Enrolled Courses:</h3>
+<ul>
+    {% for enrollment in student.enrollments.all %}
+        <li>{{ enrollment.course.title }} ({{ enrollment.date }})</li>
+    {% empty %}
+        <li>No courses enrolled.</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'enroll_student' student.id %}">Enroll in a Course</a>
+{% endblock %}
